@@ -89,15 +89,34 @@ class MockRangeFinder(RangeFinder):
 
 
 
-class MockMessenger:
+class RecordingListener:
+    """Records every pomodoro event as a (name, kwargs) tuple."""
     def __init__(self):
-        self.messages = []
+        self.events = []
 
-    def pop(self):
-        return self.messages.pop()
+    def names(self):
+        return [name for name, _ in self.events]
 
-    def send(self, message):
-        self.messages.append(message)
+    def last(self):
+        return self.events[-1]
+
+    def pomodoro_started(self, duration_min):
+        self.events.append(('pomodoro_started', {'duration_min': duration_min}))
+
+    def pomodoro_abandoned(self, minutes_worked):
+        self.events.append(('pomodoro_abandoned', {'minutes_worked': minutes_worked}))
+
+    def break_due(self, minutes_worked):
+        self.events.append(('break_due', {'minutes_worked': minutes_worked}))
+
+    def break_started(self, break_min):
+        self.events.append(('break_started', {'break_min': break_min}))
+
+    def break_over(self):
+        self.events.append(('break_over', {}))
+
+    def presence_changed(self, present):
+        self.events.append(('presence_changed', {'present': present}))
 
 
 

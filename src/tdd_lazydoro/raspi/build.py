@@ -1,16 +1,15 @@
 from typing import Optional
 
-from tdd_lazydoro.noop_messenger import NoOpMessenger
 from tdd_lazydoro.display_adapter import DisplayAdapter
 from tdd_lazydoro.clockwatcher import ClockWatcher
 from tdd_lazydoro.display import Display
+from tdd_lazydoro.listener import PomodoroListener
 from tdd_lazydoro.pomodoro import Pomodoro
 from tdd_lazydoro.rangefinder import RangeFinder
 
 
 def build(display: Optional[Display] = None,
-          messenger = None,
-          hostname: str = 'localhost',
+          listener: Optional[PomodoroListener] = None,
           rangefinder: Optional[RangeFinder] = None,
           ticks_per_minute: int = 60,
           speed: int = 1,
@@ -22,8 +21,6 @@ def build(display: Optional[Display] = None,
     if rangefinder is None: # pragma: no cover
         from tdd_lazydoro.raspi.vl53l0x_rangefinder import VL53L0XRangeFinder
         rangefinder =   VL53L0XRangeFinder()
-    if messenger is None:
-        messenger = NoOpMessenger()
-    pomodoro = Pomodoro(DisplayAdapter(display, messenger), ticks_per_minute=ticks_per_minute, duration=duration,
-                        break_time=break_time)
+    pomodoro = Pomodoro(DisplayAdapter(display), ticks_per_minute=ticks_per_minute, duration=duration,
+                        break_time=break_time, listener=listener)
     return ClockWatcher(rangefinder, pomodoro, speed=speed)

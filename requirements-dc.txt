@@ -1,0 +1,2 @@
+-r requirements.txt
+device-connect-edge>=0.2.5
