@@ -1,0 +1,4 @@
+-r requirements.txt
+device-connect-edge>=0.2.5
+# Blinka on the Pi needs this and cannot install it itself into a uv venv
+gpiod>=2.2.2,<3

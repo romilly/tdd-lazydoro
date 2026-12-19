@@ -5,9 +5,8 @@ from tdd_lazydoro.display import Display
 
 
 class DisplayAdapter:
-    def __init__(self, display: Display, messenger):
+    def __init__(self, display: Display):
         self.display = display
-        self.messenger = messenger
 
     def show_break_progress(self, timer):
         self.display.set_led(timer, GREEN)
@@ -18,7 +17,6 @@ class DisplayAdapter:
     def start_working(self):
         self.display.clear_leds()
         self.display.set_led(0, BLUE)
-        self.messenger.send('pomodoro started now')
 
     def show_working_progress(self, timer):
         self.display.set_led(min(7, timer // 3), BLUE)
@@ -39,7 +37,6 @@ class DisplayAdapter:
         self._red_leds()
 
     def start_break(self):
-        self.messenger.send('break started now')
         self.display.clear_leds()
         self.display.set_led(0, GREEN)
 
