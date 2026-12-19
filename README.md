@@ -89,7 +89,7 @@ Once you have built the hardware:
 ```shell
 source .venv/bin/activate
 cd <project root>/src
-DEVICE_CONNECT_ALLOW_INSECURE=true python3 runner.py
+ZENOH_LISTEN=tcp/0.0.0.0:7447 DEVICE_CONNECT_ALLOW_INSECURE=true python3 runner.py
 ```
 
 With no broker configured, lazydoro runs in device-to-device (D2D) mode and is
@@ -97,6 +97,13 @@ discovered by other Device Connect peers on the same network.
 `DEVICE_CONNECT_ALLOW_INSECURE=true` skips TLS, so use it only on a network you trust.
 
 You can stop it by typing `ctrl-C`.
+
+`ZENOH_LISTEN=tcp/0.0.0.0:7447` also lets clients that need a fixed endpoint, such as
+the Device Connect MCP bridge, connect with `ZENOH_CONNECT=tcp/<pi-hostname>.local:7447`.
+
+To start lazydoro at boot and keep it running, install it as a systemd service using
+[scripts/lazydoro.service](scripts/lazydoro.service), and see its log with
+`journalctl -u lazydoro -f`.
 
 To see lazydoro working without Device Connect, run `python3 demo.py`, which runs
 fast and prints each pomodoro event.

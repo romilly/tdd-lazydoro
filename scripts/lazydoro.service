@@ -1,0 +1,21 @@
+# Runs lazydoro as a discoverable Device Connect device.
+# Install:  sudo cp scripts/lazydoro.service /etc/systemd/system/
+#           sudo systemctl daemon-reload && sudo systemctl enable --now lazydoro
+# Adjust User, WorkingDirectory and the python path if your layout differs.
+[Unit]
+Description=Lazydoro (Device Connect)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/git/active/tdd-lazydoro/src
+Environment=DEVICE_CONNECT_ALLOW_INSECURE=true
+Environment=ZENOH_LISTEN=tcp/0.0.0.0:7447
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/pi/.venv/bin/python runner.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
